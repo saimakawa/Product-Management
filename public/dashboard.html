@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Dashboard</title>
+    <link rel="stylesheet" href="style.css" />
+    <style>
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 20px;
+      }
+      th,
+      td {
+        padding: 12px;
+        border-bottom: 1px solid #ccc;
+        text-align: center;
+      }
+      img {
+        height: 60px;
+        border-radius: 8px;
+      }
+      .top-bar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+      .top-bar h2 {
+        margin: 0;
+      }
+      .add-btn {
+        padding: 8px 16px;
+        background: #4caf50;
+        color: white;
+        text-decoration: none;
+        border-radius: 8px;
+      }
+      .add-btn:hover {
+        background: #43a047;
+      }
+      .view-btn {
+        background: #0288d1;
+        padding: 6px 12px;
+        color: white;
+        text-decoration: none;
+        border-radius: 6px;
+      }
+      .view-btn:hover {
+        background: #0277bd;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container" style="width: 90%; max-width: 900px">
+      <div class="top-bar">
+        <h2>📦 Product Dashboard</h2>
+        <a class="add-btn" href="/choose.html">+ Add Product</a>
+      </div>
+      <table id="productTable">
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>Price</th>
+            <th>Image</th>
+            <th>View</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+      <div class="logout-container">
+        <a href="/logout" class="logout-btn">🚪 Logout</a>
+      </div>
+    </div>
+
+    <script>
+      fetch("/products")
+        .then((res) => res.json())
+        .then((data) => {
+          const table = document.querySelector("#productTable tbody");
+          data.forEach((product) => {
+            const row = document.createElement("tr");
+            row.innerHTML = `
+            <td>${product.name}</td>
+            <td>₹${product.price}</td>
+            <td><img src="${product.image}" alt="img"></td>
+            <td><a class="view-btn" href="/view?id=${product.id}">View</a></td>
+          `;
+            table.appendChild(row);
+          });
+        });
+    </script>
+  </body>
+</html>

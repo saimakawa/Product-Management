@@ -1,0 +1,26 @@
+[
+  {
+    "id": 1753281487319,
+    "name": "Aplle",
+    "price": "180",
+    "image": "images/1753281487309.png"
+  },
+  {
+    "id": 1753281612155,
+    "name": "dry fruits",
+    "price": "200",
+    "image": "images/1753281612144.png"
+  },
+  {
+    "id": 1753291685534,
+    "name": "Aplle",
+    "price": "180",
+    "image": "images/1753291685527.png"
+  },
+  {
+    "id": 1753606147094,
+    "name": "Banana",
+    "price": "200",
+    "image": "images/1753606147066.png"
+  }
+]

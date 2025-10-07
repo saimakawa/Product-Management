@@ -1,0 +1,20 @@
+<!-- public/upload.html -->
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Add Product</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="container">
+      <h2>Add New Product</h2>
+      <form action="/multiple" method="POST" enctype="multipart/form-data">
+        <input type="text" name="username" placeholder="Username" required />
+        <input type="file" name="images" accept="image/*" multiple required />
+        <button type="submit">Upload</button>
+      </form>
+      <a class="link" href="/dashboard.html">⬅ Back to Dashboard</a>
+    </div>
+  </body>
+</html>
